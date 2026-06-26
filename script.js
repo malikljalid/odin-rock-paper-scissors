@@ -3,8 +3,6 @@
 function getComputerChoice() {
     let computerChoice = Math.random();
 
-    console.log(computerChoice);
-
     if (computerChoice > 0.66)
         return ("Rock");
     if (computerChoice > 0.33)
