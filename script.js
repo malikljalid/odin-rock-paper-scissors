@@ -27,9 +27,9 @@ function playRound(humanChoice, computerChoice) {
     if (humanChoice === computerChoice)
         return;
 
-    if (humanChoice === "Rock" && computerChoice === "Scissor" 
-        || humanChoice === "Paper" && computerChoice === "Rock"
-        || humanChoice === "Scissor" && computerChoice === "Paper"
+    if (humanChoice === "rock" && computerChoice === "scissor" 
+        || humanChoice === "raper" && computerChoice === "rock"
+        || humanChoice === "scissor" && computerChoice === "paper"
         )
     {
         console.log("You Win! " + humanChoice + " beats " + computerChoice + "!");
