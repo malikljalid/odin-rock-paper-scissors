@@ -10,3 +10,9 @@ function getComputerChoice() {
     else
         return ("Scissor");
 }
+
+function getHumanChoice() {
+    let HumanChoice = prompt("Please enter your choice (Rock - Paper - Scissor ) : ");
+
+    return (HumanChoice);
+}
