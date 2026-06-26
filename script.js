@@ -15,7 +15,8 @@ function getComputerChoice() {
 }
 
 function getHumanChoice() {
-    let HumanChoice = prompt("Please enter your choice (Rock - Paper - Scissor ) : ");
+    let humanChoice = prompt("Please enter your choice (Rock - Paper - Scissor ) : ");
 
-    return (HumanChoice);
+    return (humanChoice);
 }
+
