@@ -17,14 +17,17 @@ function getComputerChoice() {
 function getHumanChoice() {
     let humanChoice = prompt("Please enter your choice (Rock - Paper - Scissor ) : ");
 
-    return (humanChoice);
+    return (humanChoice || "paper");
 }
 
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
 
     if (humanChoice === computerChoice)
+    {
+        console.log("Draw!")
         return;
+    }
 
     if (humanChoice === "rock" && computerChoice === "scissor" 
         || humanChoice === "raper" && computerChoice === "rock"
@@ -42,5 +45,12 @@ function playRound(humanChoice, computerChoice) {
 }
 
 function playGame() {
-    
+    playRound(getHumanChoice(), getComputerChoice());
+    playRound(getHumanChoice(), getComputerChoice());
+    playRound(getHumanChoice(), getComputerChoice());
+    playRound(getHumanChoice(), getComputerChoice());
+    playRound(getHumanChoice(), getComputerChoice());
+    console.log(computerScore + " vs " + humanScore);
 }
+
+playGame();
