@@ -23,7 +23,6 @@ function getHumanChoice() {
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
 
-    console.log("You : " + humanChoice + " VS " + "Computer : " + computerChoice)
     if (humanChoice === computerChoice)
         return;
 
@@ -42,4 +41,6 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
-playRound(getHumanChoice(), getComputerChoice());
+function playGame() {
+    
+}
