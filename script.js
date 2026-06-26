@@ -20,3 +20,26 @@ function getHumanChoice() {
     return (humanChoice);
 }
 
+function playRound(humanChoice, computerChoice) {
+    humanChoice = humanChoice.toLowerCase();
+
+    console.log("You : " + humanChoice + " VS " + "Computer : " + computerChoice)
+    if (humanChoice === computerChoice)
+        return;
+
+    if (humanChoice === "Rock" && computerChoice === "Scissor" 
+        || humanChoice === "Paper" && computerChoice === "Rock"
+        || humanChoice === "Scissor" && computerChoice === "Paper"
+        )
+    {
+        console.log("You Win! " + humanChoice + " beats " + computerChoice + "!");
+        humanScore++;
+    }
+    else
+    {
+        console.log("You Lose! " + computerChoice + " beats " + humanChoice + "!");
+        computerScore++;
+    }
+}
+
+playRound(getHumanChoice(), getComputerChoice());
