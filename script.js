@@ -7,11 +7,11 @@ function getComputerChoice() {
     let computerChoice = Math.random();
 
     if (computerChoice > 0.66)
-        return ("Rock");
+        return ("rock");
     if (computerChoice > 0.33)
-        return ("Paper");
+        return ("paper");
     else
-        return ("Scissor");
+        return ("scissor");
 }
 
 function getHumanChoice() {
