@@ -50,7 +50,11 @@ function playGame() {
     playRound(getHumanChoice(), getComputerChoice());
     playRound(getHumanChoice(), getComputerChoice());
     playRound(getHumanChoice(), getComputerChoice());
-    console.log(computerScore + " vs " + humanScore);
+
+    if (humanScore > computerScore)
+        console.log("Congrats!! You Won!!  (" + computerScore + " - " + humanScore + ")");
+    else
+        console.log("Hard Luck!! You Lost!!  (" + computerScore + " - " + humanScore + ")");
 }
 
 playGame();
