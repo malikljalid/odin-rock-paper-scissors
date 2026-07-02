@@ -44,4 +44,10 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
+const playerRock = document.querySelector(".rock");
+const playerPaper = document.querySelector(".paper");
+const playerScissor = document.querySelector(".scissors");
 
+playerRock.addEventListener("click", () => playRound("rock", getComputerChoice()));
+playerPaper.addEventListener("click", () => playRound("paper", getComputerChoice()));
+playerScissor.addEventListener("click", () => playRound("scissor", getComputerChoice()));
