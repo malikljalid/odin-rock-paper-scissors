@@ -23,9 +23,21 @@ function getHumanChoice() {
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
 
+    const msgWin  = document.createElement("div");
+    const msgLost = document.createElement("div");
+    const msgDraw = document.createElement("div");
+    const resultShow  = document.querySelector(".result");
+    const counterShow = document.querySelector(".counter");
+
+    counterShow.textContent = "You : " + humanScore + " VS Computer : " + computerScore;
+
+    if (computerScore === 5 || humanScore === 5)
+        return ;
+
     if (humanChoice === computerChoice)
     {
-        console.log("Draw!")
+        msgDraw.textContent = "Draw";
+        resultShow.appendChild(msgDraw);
         return;
     }
 
@@ -34,13 +46,29 @@ function playRound(humanChoice, computerChoice) {
         || humanChoice === "scissor" && computerChoice === "paper"
         )
     {
-        console.log("You Win! " + humanChoice + " beats " + computerChoice + "!");
+        msgWin.textContent = "You Win! " + humanChoice + " beats " + computerChoice + "!";
+        resultShow.appendChild(msgWin);
         humanScore++;
+        counterShow.textContent = "You : " + humanScore + " VS Computer : " + computerScore;
     }
     else
     {
-        console.log("You Lose! " + computerChoice + " beats " + humanChoice + "!");
+        msgLost.textContent = "You Lose! " + computerChoice + " beats " + humanChoice + "!";
+        resultShow.appendChild(msgLost);
         computerScore++;
+        counterShow.textContent = "You : " + humanScore + " VS Computer : " + computerScore;
+    }
+
+    if (computerScore === 5)
+    {
+        msgLost.textContent = "Computer is the Winner of the game!! Good luck next time!";
+        resultShow.appendChild(msgLost);
+    }
+
+    if (playerScore === 5)
+    {
+        msgWin.textContent = "Congrats You Won the game!!!";
+        resultShow.appendChild(msgWin);
     }
 }
 
