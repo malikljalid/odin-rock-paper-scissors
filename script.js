@@ -20,6 +20,18 @@ function getHumanChoice() {
     return (humanChoice || "paper");
 }
 
+function gameIsOver() {
+    return (computerScore === 5 || humanScore === 5);
+}
+
+function playerWonGame(playerScore) {
+    return (playerScore === 5);
+}
+
+function showGameResult(counterShow, humanScore, computerScore) {
+    counterShow.textContent = "You : " + humanScore + " VS Computer : " + computerScore;
+}
+
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
 
@@ -31,7 +43,7 @@ function playRound(humanChoice, computerChoice) {
 
     counterShow.textContent = "You : " + humanScore + " VS Computer : " + computerScore;
 
-    if (computerScore === 5 || humanScore === 5)
+    if (gameIsOver())
         return ;
 
     if (humanChoice === computerChoice)
@@ -49,23 +61,23 @@ function playRound(humanChoice, computerChoice) {
         msgWin.textContent = "You Win! " + humanChoice + " beats " + computerChoice + "!";
         resultShow.appendChild(msgWin);
         humanScore++;
-        counterShow.textContent = "You : " + humanScore + " VS Computer : " + computerScore;
+        showGameResult(counterShow, humanScore, computerScore);
     }
     else
     {
         msgLost.textContent = "You Lose! " + computerChoice + " beats " + humanChoice + "!";
         resultShow.appendChild(msgLost);
         computerScore++;
-        counterShow.textContent = "You : " + humanScore + " VS Computer : " + computerScore;
+        showGameResult(counterShow, humanScore, computerScore);
     }
 
-    if (computerScore === 5)
+    if (playerWonGame(computerScore))
     {
         msgLost.textContent = "Computer is the Winner of the game!! Good luck next time!";
         resultShow.appendChild(msgLost);
     }
 
-    if (playerScore === 5)
+    if (playerWonGame(humanScore))
     {
         msgWin.textContent = "Congrats You Won the game!!!";
         resultShow.appendChild(msgWin);
